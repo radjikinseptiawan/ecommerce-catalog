@@ -43,6 +43,7 @@ const prevProducts = () => {
     </button>
     <Cards
       v-if="state.data"
+      :id="state.index"
       :price="state.data.price"
       :image="state.data.image"
       :category="state.data.category"
