@@ -1,0 +1,47 @@
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 0.8em;
+  height: 100vh;
+  align-items: center;
+}
+
+.prev-btn,
+.next-btn {
+  background-color: rgb(35, 35, 236);
+  border: none;
+  color: white;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(35, 35, 236, 0.2);
+  transition: all 0.2s ease-in-out;
+}
+
+.prev-btn:hover,
+.next-btn:hover {
+  background-color: rgb(20, 20, 200);
+  box-shadow: 0 6px 12px rgba(35, 35, 236, 0.35);
+}
+
+.prev-btn:hover {
+  transform: translateX(-3px);
+}
+
+.next-btn:hover {
+  transform: translateX(3px);
+}
+
+.prev-btn:active,
+.next-btn:active {
+  transform: translateX(0);
+  box-shadow: 0 2px 4px rgba(35, 35, 236, 0.2);
+}
