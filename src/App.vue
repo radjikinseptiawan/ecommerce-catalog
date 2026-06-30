@@ -31,35 +31,36 @@ const nextProducts = () => {
   state.index = state.index >= 20 ? 1 : state.index + 1;
 };
 
-const prevProducts = () => {
-  state.index = state.index <= 1 ? 20 : state.index - 1;
+const selectionBackground = (category) => {
+  if (category == `women's clothing`) {
+    return "background-female";
+  } else if (category == `men's clothing`) {
+    return "background-male";
+  } else {
+    return "background-unavailable";
+  }
 };
 </script>
 
 <template>
+  <div :class="selectionBackground(state.data.category)">
+    <!-- Background belakang -->
+  </div>
   <div class="container">
-    <button @click="prevProducts" class="prev-btn">
-      <ChevronLeft />
-    </button>
     <Cards
       v-if="state.data"
-      :id="state.index"
-      :price="state.data.price"
-      :image="state.data.image"
-      :category="state.data.category"
-      :rate="state.data.rating?.rate"
-      :count="state.data.rating.count"
-      :description="state.data.description"
       :title="state.data.title"
+      :category="state.data.category"
+      :rating="state.data.rating.rate"
+      :price="state.data.price"
+      :description="state.data.description"
+      :images="state.data.image"
+      @click="nextProducts"
     />
 
     <div v-else>
       <p>Loading...</p>
     </div>
-
-    <button @click="nextProducts" class="next-btn">
-      <ChevronRight />
-    </button>
   </div>
 </template>
 
